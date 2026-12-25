@@ -5,23 +5,17 @@ function card(values, rows) {
   const columns = platforms.map((label, i) => {
     const count = rows.find(row => row.platform === label)?.note?.match(/\b(\d+) contests?\b/i)?.[1]
     const caption = count ? count + (count === '1' ? ' contest' : ' contests') : ''
-    const color = i === 1 ? '#bf91f3' : '#70a5fd'
+    const color = '#70a5fd'
     return `
     <g transform="translate(${150 + 300*i} 0)">
-      <text y="103" font-size="40" font-weight="700" fill="${color}">${values[i]}</text>
-      <text y="184" font-size="25" font-weight="600" fill="${color}">${label}</text>
-      <text y="222" font-size="21" fill="#38bdae">${caption}</text>
+      <text y="65" font-size="40" font-weight="700" fill="${color}">${values[i]}</text>
+      <text y="111" font-size="25" font-weight="600" fill="${color}">${label}</text>
+      <text y="149" font-size="21" fill="#38bdae">${caption}</text>
     </g>`
   }).join('')
-  writeFileSync('assets/ratings.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="255" viewBox="0 0 900 255">
-  <rect width="900" height="255" rx="9" fill="#1a1b27"/>
-  <path d="M300 33v189M600 33v189" stroke="#e4e2e2" opacity=".65" stroke-width="1.5"/>
-  <g fill="none" stroke="#70a5fd" stroke-linecap="round">
-    <path d="M425 33a60 60 0 1 0 50 0" stroke-width="6"/>
-    <g transform="translate(435 13)" stroke-width="3" stroke-linejoin="round">
-      <path d="M6 2h18v7a9 9 0 0 1-18 0zM6 5H1q0 9 7 9M24 5h5q0 9-7 9M15 18v8M8 27h14"/>
-    </g>
-  </g>
+  writeFileSync('assets/ratings.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="185" viewBox="0 0 900 185">
+  <rect width="900" height="185" rx="9" fill="#1a1b27"/>
+  <path d="M300 27v131M600 27v131" stroke="#e4e2e2" opacity=".65" stroke-width="1.5"/>
   <g font-family="Segoe UI, Ubuntu, Helvetica Neue, sans-serif" text-anchor="middle">${columns}
   </g>
 </svg>\n`)

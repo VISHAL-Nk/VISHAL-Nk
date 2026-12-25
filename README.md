@@ -4,7 +4,6 @@
   <a href="https://vishal-nk-personal-portfolio.vercel.app/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-7dcfff?style=for-the-badge&amp;logo=vercel&amp;logoColor=101324"></a>
   <a href="https://www.linkedin.com/in/vishn1005"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-7aa2f7?style=for-the-badge"></a>
   <a href="mailto:vishalnaik9239@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-bb9af7?style=for-the-badge&amp;logo=gmail&amp;logoColor=101324"></a>
-  <a href="https://deligo.live"><img alt="Visit Deligo" src="https://img.shields.io/badge/Deligo-9ece6a?style=for-the-badge"></a>
 </p>
 
 I'm a final-year CS student at **KLE Technological University, Hubballi**. I build web apps in TypeScript and write C++ when I want to get closer to the OS.
@@ -66,9 +65,9 @@ In one test, I add **200 ms of delay and 20% packet loss** between the base stat
 <img src="./assets/ratings.svg" width="100%" alt="Current LeetCode, Codeforces and CodeChef ratings">
 
 <p align="center">
-  <a href="https://leetcode.com/u/vishal-nk/">LeetCode</a> ·
-  <a href="https://codeforces.com/profile/vishal-nk">Codeforces</a> ·
-  <a href="https://www.codechef.com/users/vishal_naik">CodeChef</a>
+  <a href="https://leetcode.com/u/vishal-nk/"><img alt="LeetCode" src="https://img.shields.io/badge/LeetCode-ffbb54?style=for-the-badge&amp;logo=leetcode&amp;logoColor=101324"></a> &nbsp;
+  <a href="https://codeforces.com/profile/vishal-nk"><img alt="Codeforces" src="https://img.shields.io/badge/Codeforces-82caff?style=for-the-badge&amp;logo=codeforces&amp;logoColor=101324"></a> &nbsp;
+  <a href="https://www.codechef.com/users/vishal_naik"><img alt="CodeChef" src="https://img.shields.io/badge/CodeChef-dfb99c?style=for-the-badge&amp;logo=codechef&amp;logoColor=101324"></a>
 </p>
 
 ## GitHub activity
