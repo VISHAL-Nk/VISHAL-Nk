@@ -1,21 +1,21 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { writeFileSync } from 'node:fs'
 
 const platforms = ['LeetCode', 'Codeforces', 'CodeChef']
-const profiles = [
-  ['leetcode', 'FFA116', 'https://leetcode.com/u/vishal-nk/'],
-  ['codeforces', '3895DB', 'https://codeforces.com/profile/vishal-nk'],
-  ['codechef', 'C59570', 'https://www.codechef.com/users/vishal_naik']
-]
-
-function update(section, content) {
-  const source = readFileSync('README.md', 'utf8')
-  const start = '<!-- '+section+' -->'
-  const end = '<!-- /'+section+' -->'
-  const i = source.indexOf(start)
-  const j = source.indexOf(end)
-  if (i < 0 || j <= i || i !== source.lastIndexOf(start) || j !== source.lastIndexOf(end))
-    throw Error('Invalid README markers')
-  writeFileSync('README.md', source.slice(0,i+start.length)+'\n'+content+'\n'+source.slice(j))
+function card(file, labels, values, chart = "") {
+  const height = chart ? 252 : 112
+  const accent = '#58a6ff'
+  const columns = labels.map((label, i) => `
+    <g transform="translate(${150 + 300*i} 0)">
+      <text y="38" font-size="21" fill="#e6edf3">${label}</text>
+      <text y="86" font-size="36" fill="${accent}" font-weight="bold">${values[i]}</text>
+    </g>`).join('')
+  writeFileSync('assets/'+file+'.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${height}" viewBox="0 0 900 ${height}">
+  <rect width="900" height="${height}" rx="14" fill="#0d1117"/>
+  <path d="M300 24v64M600 24v64" stroke="#30363d"/>
+  <g font-family="DejaVu Sans, sans-serif" text-anchor="middle">${columns}
+    ${chart}
+  </g>
+</svg>\n`)
 }
 
 async function json(url, options) {
@@ -30,12 +30,7 @@ async function ratings() {
   if (!values.every(v => /^[1-9]\d{0,4}$/.test(v)) ||
       !platforms.every(name => feed.liveFrom?.includes(name.toLowerCase())) ||
       !(Date.parse(feed.asOf) > Date.now()-72*3600000)) throw Error('Incomplete or stale ratings')
-  const badges = platforms.map((name,i) => {
-    const [logo,color,url] = profiles[i]
-    const image = `https://img.shields.io/badge/${name}-${Number(values[i])}-30363d?style=flat&logo=${logo}&logoColor=${color}&labelColor=20252b`
-    return `[![${name} ${values[i]}](${image})](${url})`
-  })
-  update('ratings', badges.join(' '))
+  card('ratings', platforms, values.map(Number))
 }
 
 async function activity() {
@@ -58,14 +53,28 @@ async function activity() {
     else if (date !== today) current = 0
     longest = Math.max(longest, current)
   }
-  const duration = n => n + (n === 1 ? ' day' : ' days')
-  update('activity', `🔥 Current streak **${duration(current)}** · Longest streak **${duration(longest)}** · **${total} contributions** in the past year`)
+  // Chart the latest 52 complete seven-day windows, oldest first.
+  const weeks = Array.from({length:52}, (_, i) => days.slice(1+7*i, 8+7*i)
+    .reduce((sum,d) => sum+d.contributionCount, 0))
+  const peak = Math.max(1,...weeks)
+  const bars = weeks.map((n,i) => {
+    const h = Math.round(80*n/peak)
+    return `<rect x="${39+16*i}" y="${208-h}" width="11" height="${h || 2}" rx="2" fill="${n ? '#58a6ff' : '#30363d'}"/>`
+  }).join('')
+  const chart = `${bars}
+    <g font-size="16" fill="#c9d1d9">
+      <text x="39" y="235" text-anchor="start">${days[1].date}</text>
+      <text x="450" y="235">Weekly contributions · Peak ${Math.max(...weeks)}</text>
+      <text x="866" y="235" text-anchor="end">${today}</text>
+    </g>`
+  card('streak', ['Contributions', 'Current streak', 'Longest streak'],
+    [total, ...[current,longest].map(n => n+(n===1?' day':' days'))], chart)
 }
 
 for (const run of [ratings, activity]) {
   try { await run() }
   catch (err) {
-    console.error('::warning::Keeping previous '+run.name+' section. '+err.message)
+    console.error('::warning::Keeping previous '+run.name+' card. '+err.message)
     process.exitCode = 1
   }
 }
