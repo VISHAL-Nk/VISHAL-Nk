@@ -13,7 +13,13 @@ I'm a final-year CS student at **KLE Technological University, Hubballi**. I bui
 
 ### 🛒 [Deligo](https://github.com/VISHAL-Nk/deligo) — Multi-vendor marketplace
 
-Shoppers can search across stores and ask product questions in chat. Sellers can use sales forecasts to decide what to restock. [Try Deligo ↗](https://deligo.live)
+I built Deligo to handle both sides of a marketplace, from helping shoppers find a product to helping sellers decide when to restock. [Try Deligo ↗](https://deligo.live)
+
+- **Product discovery** — Shoppers can search across stores with Meilisearch, filter by availability and ask the chat assistant about products, orders or returns.
+- **Order tracking** — The cart checks stock as items change. Customers can track their orders in real time and confirm delivery with a one-time code.
+- **Inventory forecasting** — A Python service uses XGBoost to forecast 14 days of demand for each product. The seller dashboard flags expected shortages and shows how many units the seller may need to restock.
+
+If the forecasting service goes offline, the Next.js API estimates demand from recent MongoDB orders so sellers still get stock alerts.
 
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=nextdotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-168344?style=flat&logo=mongodb&logoColor=white) ![Meilisearch](https://img.shields.io/badge/Meilisearch-D63384?style=flat&logo=meilisearch&logoColor=white)
 
