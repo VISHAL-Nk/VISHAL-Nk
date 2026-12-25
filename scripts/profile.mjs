@@ -1,19 +1,18 @@
 import { writeFileSync } from 'node:fs'
 
 const platforms = ['LeetCode', 'Codeforces', 'CodeChef']
-function card(file, labels, values, chart = "") {
-  const height = chart ? 252 : 112
-  const accent = '#58a6ff'
+function card(file, labels, values) {
+  const height = 112
+  const accent = '#70a5fd'
   const columns = labels.map((label, i) => `
     <g transform="translate(${150 + 300*i} 0)">
-      <text y="38" font-size="21" fill="#e6edf3">${label}</text>
+      <text y="38" font-size="21" fill="#a9b1d6">${label}</text>
       <text y="86" font-size="36" fill="${accent}" font-weight="bold">${values[i]}</text>
     </g>`).join('')
   writeFileSync('assets/'+file+'.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${height}" viewBox="0 0 900 ${height}">
-  <rect width="900" height="${height}" rx="14" fill="#0d1117"/>
-  <path d="M300 24v64M600 24v64" stroke="#30363d"/>
+  <rect width="900" height="${height}" rx="14" fill="#1a1b27"/>
+  <path d="M300 24v64M600 24v64" stroke="#414868"/>
   <g font-family="DejaVu Sans, sans-serif" text-anchor="middle">${columns}
-    ${chart}
   </g>
 </svg>\n`)
 }
@@ -33,48 +32,30 @@ async function ratings() {
   card('ratings', platforms, values.map(Number))
 }
 
-async function activity() {
-  const query = `query { user(login:"VISHAL-Nk") { contributionsCollection {
-    contributionCalendar { weeks { contributionDays { date contributionCount } } }
-  } } }`
-  const result = await json('https://api.github.com/graphql', {
-    method: 'POST', headers: { Authorization: 'Bearer '+process.env.GH_TOKEN, 'Content-Type':'application/json' },
-    body: JSON.stringify({query})
-  })
-  const today = new Date().toISOString().slice(0,10)
-  const days = result.data.user.contributionsCollection.contributionCalendar.weeks
-    .flatMap(w => w.contributionDays).filter(d => d.date <= today).slice(-365)
-  if (days.length !== 365 || days.at(-1).date !== today) throw Error('Incomplete contribution calendar')
-  let current = 0, longest = 0, total = 0
-  for (const {date, contributionCount: count} of days) {
-    if (!Number.isSafeInteger(count) || count < 0) throw Error('Invalid contribution count')
-    total += count
-    if (count) current++
-    else if (date !== today) current = 0
-    longest = Math.max(longest, current)
-  }
-  // Chart the latest 52 complete seven-day windows, oldest first.
-  const weeks = Array.from({length:52}, (_, i) => days.slice(1+7*i, 8+7*i)
-    .reduce((sum,d) => sum+d.contributionCount, 0))
-  const peak = Math.max(1,...weeks)
-  const bars = weeks.map((n,i) => {
-    const h = Math.round(80*n/peak)
-    return `<rect x="${39+16*i}" y="${208-h}" width="11" height="${h || 2}" rx="2" fill="${n ? '#58a6ff' : '#30363d'}"/>`
-  }).join('')
-  const chart = `${bars}
-    <g font-size="16" fill="#c9d1d9">
-      <text x="39" y="235" text-anchor="start">${days[1].date}</text>
-      <text x="450" y="235">Weekly contributions · Peak ${Math.max(...weeks)}</text>
-      <text x="866" y="235" text-anchor="end">${today}</text>
-    </g>`
-  card('streak', ['Contributions', 'Current streak', 'Longest streak'],
-    [total, ...[current,longest].map(n => n+(n===1?' day':' days'))], chart)
+// Keep the last successful SVG if a renderer is unavailable or returns an error card.
+const stats = 'https://github-readme-stats-fast.vercel.app/api'
+const user = 'username=VISHAL-Nk&theme=tokyonight&hide_border=true'
+const sources = [
+  ['github-stats', stats+'?'+user+'&show_icons=true&include_all_commits=true', /Total Stars/i],
+  ['languages', stats+'/top-langs/?'+user+'&layout=compact', /Most Used Languages|Top Languages/i],
+  ['streak', 'https://streak-stats.demolab.com?user=VISHAL-Nk&theme=tokyonight&hide_border=true', /Current Streak/i]
+]
+
+async function refresh(name, url, expected) {
+  const res = await fetch(url, {signal: AbortSignal.timeout(35000)})
+  if (!res.ok) throw Error('HTTP '+res.status)
+  const svg = await res.text()
+  if (!/<svg\b/i.test(svg) || !expected.test(svg) || !/<\/svg>\s*$/i.test(svg) ||
+      /<(script|foreignObject|iframe|image)\b|\son\w+\s*=|javascript:|<!ENTITY/i.test(svg))
+    throw Error('Unexpected SVG response')
+  writeFileSync('assets/'+name+'.svg', svg)
 }
 
-for (const run of [ratings, activity]) {
+await Promise.all([['ratings', ratings], ...sources.map(([name,...params]) =>
+  [name, () => refresh(name,...params)])].map(async ([name,run]) => {
   try { await run() }
   catch (err) {
-    console.error('::warning::Keeping previous '+run.name+' card. '+err.message)
+    console.error('::warning::Keeping previous '+name+' card. '+err.message)
     process.exitCode = 1
   }
-}
+}))
