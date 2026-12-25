@@ -1,17 +1,19 @@
 import { writeFileSync } from 'node:fs'
 
 const platforms = ['LeetCode', 'Codeforces', 'CodeChef']
-function card(file, labels, values) {
+function card(file, labels, values, chart = "") {
+  const height = chart ? 252 : 112
   const colors = ['#7dcfff', '#a8baff', '#bb9af7']
   const columns = labels.map((label, i) => `
     <g transform="translate(${150 + 300*i} 0)">
       <text y="38" font-size="21" fill="#c0caf5">${label}</text>
       <text y="86" font-size="36" fill="${colors[i]}" font-weight="bold">${values[i]}</text>
     </g>`).join('')
-  writeFileSync('assets/'+file+'.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="112" viewBox="0 0 900 112">
-  <rect width="900" height="112" rx="14" fill="#1a1b27"/>
+  writeFileSync('assets/'+file+'.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${height}" viewBox="0 0 900 ${height}">
+  <rect width="900" height="${height}" rx="14" fill="#1a1b27"/>
   <path d="M300 24v64M600 24v64" stroke="#384160"/>
   <g font-family="DejaVu Sans, sans-serif" text-anchor="middle">${columns}
+    ${chart}
   </g>
 </svg>\n`)
 }
@@ -51,8 +53,22 @@ async function activity() {
     else if (date !== today) current = 0
     longest = Math.max(longest, current)
   }
+  // Chart the latest 52 complete seven-day windows, oldest first.
+  const weeks = Array.from({length:52}, (_, i) => days.slice(1+7*i, 8+7*i)
+    .reduce((sum,d) => sum+d.contributionCount, 0))
+  const peak = Math.max(1,...weeks)
+  const bars = weeks.map((n,i) => {
+    const h = Math.round(80*n/peak)
+    return `<rect x="${39+16*i}" y="${208-h}" width="11" height="${h || 2}" rx="2" fill="${n ? (i<26?'#7dcfff':'#bb9af7') : '#414963'}"/>`
+  }).join('')
+  const chart = `${bars}
+    <g font-size="16" fill="#bacaff">
+      <text x="39" y="235" text-anchor="start">${days[1].date}</text>
+      <text x="450" y="235">Weekly contributions · Peak ${Math.max(...weeks)}</text>
+      <text x="866" y="235" text-anchor="end">${today}</text>
+    </g>`
   card('streak', ['Contributions', 'Current streak', 'Longest streak'],
-    [total, ...[current,longest].map(n => n+(n===1?' day':' days'))])
+    [total, ...[current,longest].map(n => n+(n===1?' day':' days'))], chart)
 }
 
 for (const run of [ratings, activity]) {

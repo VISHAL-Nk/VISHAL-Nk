@@ -1,74 +1,68 @@
-<h1 align="center">Vishal R Naik</h1>
-<p align="center"><b>Full-stack · Systems · Machine Learning</b><br>
-Final-year CS @ KLE Technological University, Hubballi</p>
+<img src="./assets/header.svg" width="100%" alt="Vishal R Naik · Software engineering, systems and full-stack development">
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/vishn1005"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
-  <a href="mailto:vishalnaik9239@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white"></a>
-  <a href="https://deligo.live"><img src="https://img.shields.io/badge/Live%20Project-deligo.live-A960FF?style=for-the-badge"></a>
+  <a href="https://vishal-nk-personal-portfolio.vercel.app/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-7dcfff?style=for-the-badge&amp;logo=vercel&amp;logoColor=101324"></a>
+  <a href="https://www.linkedin.com/in/vishn1005"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-7aa2f7?style=for-the-badge"></a>
+  <a href="mailto:vishalnaik9239@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-bb9af7?style=for-the-badge&amp;logo=gmail&amp;logoColor=101324"></a>
+  <a href="https://deligo.live"><img alt="Visit Deligo" src="https://img.shields.io/badge/Deligo-9ece6a?style=for-the-badge"></a>
 </p>
 
----
+I'm a final-year computer science student at **KLE Technological University, Hubballi**. I like following a request all the way through a system, from a shopper typing in a search box to a Linux socket sending back a response. I spend most of my time in TypeScript and C++.
 
-## 👋 About
+## Selected projects
 
-I build things end to end and care about the parts where design choices show up in numbers: latency, throughput and failure modes. I've shipped a deployed multi-vendor marketplace with ML features, written a C++17 HTTP server from scratch, and built ML systems for research problems.
+### [Deligo](https://github.com/VISHAL-Nk/deligo) · [Live site ↗](https://deligo.live)
 
-**Looking for:** a hands-on engineering internship (backend, full-stack or applied ML) with a small team where I can ship real features from day one.
+I built a multi-vendor marketplace where shoppers can search products and get recommendations, and sellers can forecast demand. The backend exposes over 80 API endpoints.
 
-## ⚡ Highlights
+`Next.js` `TypeScript` `MongoDB` `Meilisearch`
 
-- 🛒 **Deligo** is live at [deligo.live](https://deligo.live): Next.js + MongoDB, **80+ API endpoints**, ML-powered search, recommendations and chatbot
-- 🚀 **Titan**, an HTTP server in C++17, runs at **~77K req/s**
-- 🏆 **WiDS Datathon 2025**: top 18 of 1000+ teams
-- 🔬 **Research:** few-shot fashion recognition (ConvNeXt-Tiny + Prototypical Networks)
+### [Titan](https://github.com/VISHAL-Nk/Titan)
 
----
+I wrote an HTTP server from scratch to understand how Linux handles concurrent connections. Titan uses `epoll` for socket events and `sendfile` to serve files. In a 10-second local test with 200 concurrent connections, it handled **77,770 requests per second**.
 
-## 🔥 Featured projects
+`C++17` `Linux` `wrk`
 
-### 🛒 [Deligo](https://github.com/VISHAL-Nk/deligo): multi-vendor e-commerce platform · [live](https://deligo.live)
-Full-stack marketplace with 80+ API endpoints, plus an AI layer:
-- **Demand forecasting** with XGBoost
-- **RAG chatbot** for customer questions
-- **Fast search** with Meilisearch
-- Recommendations, a seller assistant and AR preview as part of the AI architecture
+| More projects | What they do |
+| --- | --- |
+| [5G Interface Monitoring](https://github.com/VISHAL-Nk/MCP-Based-Intelligent-Interface-Monitoring-and-Failure-Detection-in-5G-Wireless-Networks) | Correlates packet captures, logs and metrics to diagnose failures in a Kubernetes-hosted 5G core. |
+| [Demand Prediction](https://github.com/VISHAL-Nk/demand-prediction) | Forecasts product demand for Deligo sellers with XGBoost and Prophet. Exposes forecasts through FastAPI and MCP. |
 
-![](https://img.shields.io/badge/Next.js-000?logo=next.js) ![](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white) ![](https://img.shields.io/badge/Meilisearch-FF5CAA?logo=meilisearch&logoColor=white) ![](https://img.shields.io/badge/XGBoost-337AB7)
+## Tools I use
 
-### ⚡ [Titan](https://github.com/VISHAL-Nk/Titan): C++17 HTTP server
-Built from scratch to understand what happens between the socket and the response. Benchmarked at **~77K requests/second**, with the method and numbers in the repo.
+| Area | Technologies |
+| --- | --- |
+| Languages | C++ · C · Java · Python · TypeScript · JavaScript |
+| Frontend | React · Next.js |
+| Backend | Node.js · Spring Boot · FastAPI |
+| Databases | PostgreSQL · MySQL · MongoDB |
+| Machine learning | PyTorch · XGBoost |
+| Development | Linux · Bash · Git · Docker |
 
-![](https://img.shields.io/badge/C%2B%2B17-00599C?logo=c%2B%2B&logoColor=white) ![](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)
+## Contest ratings
 
-### 📡 [5G Interface Monitoring (MCP)](https://github.com/VISHAL-Nk/MCP-Based-Intelligent-Interface-Monitoring-and-Failure-Detection-in-5G-Wireless-Networks)
-MCP-based system that monitors 5G network interfaces, scans packets and detects connection failures. Presented as a seminar with a live demo.
-
-![](https://img.shields.io/badge/MCP-black) ![](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-
-### 👗 [Few-shot Fashion Category Recognition](https://github.com/VISHAL-Nk/Few-shot-Fashion-Category-Recognition-in-Emerging-Apparel-Markets)
-Research on recognising fashion categories from very few labelled examples in emerging apparel markets. ConvNeXt-Tiny backbone, Prototypical Networks, Part-Aware Pooling, trained on DeepFashion2.
-
-![](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white) ![](https://img.shields.io/badge/Few--shot%20learning-555)
-
-### More
-[Demand Prediction](https://github.com/VISHAL-Nk/demand-prediction) · [Chatbot Server](https://github.com/VISHAL-Nk/Chatbot-server) · [WiDS Datathon 2025](https://github.com/VISHAL-Nk/WIDS_Datathon-2025)
-
----
-
-## 🧰 Stack
-
-![](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=white) ![](https://img.shields.io/badge/C-00599C?logo=c&logoColor=white) ![](https://img.shields.io/badge/C%2B%2B-00599C?logo=c%2B%2B&logoColor=white) ![](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) ![](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB) ![](https://img.shields.io/badge/Next.js-000?logo=next.js) ![](https://img.shields.io/badge/Node.js-339933?logo=node.js&logoColor=white) ![](https://img.shields.io/badge/Spring%20Boot-6DB33F?logo=spring-boot&logoColor=white) ![](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
-![](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white) ![](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white) ![](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white) ![](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white) ![](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=white) ![](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)
-
----
-
-## 📊 GitHub
+<img src="./assets/ratings.svg" width="100%" alt="Current LeetCode, Codeforces and CodeChef ratings">
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/VISHAL-Nk/VISHAL-Nk/main/profile-summary-card-output/tokyonight/3-stats.svg" height="170">
-  <img src="https://raw.githubusercontent.com/VISHAL-Nk/VISHAL-Nk/main/profile-summary-card-output/tokyonight/2-most-commit-language.svg" height="170">
+  <a href="https://leetcode.com/u/vishal-nk/">LeetCode</a> ·
+  <a href="https://codeforces.com/profile/vishal-nk">Codeforces</a> ·
+  <a href="https://www.codechef.com/users/vishal_naik">CodeChef</a>
 </p>
 
-<p align="center"><i>Let's build something together, reach out above. 🚀</i></p>
+## GitHub activity
+
+Public contributions and streaks over the last 365 days.
+
+<img src="./assets/streak.svg" width="100%" alt="GitHub contributions, current streak, longest streak and weekly activity">
+
+<p align="center">
+  <img src="./profile-summary-card-output/tokyonight/3-stats.svg" width="49%" alt="GitHub statistics">
+  <img src="./profile-summary-card-output/tokyonight/2-most-commit-language.svg" width="49%" alt="Most used languages by commit">
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VISHAL-Nk/VISHAL-Nk/output/github-snake-dark.svg">
+  <img width="100%" alt="Animated GitHub contribution calendar" src="https://raw.githubusercontent.com/VISHAL-Nk/VISHAL-Nk/output/github-snake.svg">
+</picture>
+
+<img src="./assets/footer.svg" width="100%" alt="">
