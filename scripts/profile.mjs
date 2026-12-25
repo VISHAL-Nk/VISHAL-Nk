@@ -13,7 +13,7 @@ function card(values, rows) {
       <text y="149" font-size="21" fill="#38bdae">${caption}</text>
     </g>`
   }).join('')
-  writeFileSync('assets/ratings.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="185" viewBox="0 0 900 185">
+  writeFileSync('assets/contest-ratings.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="185" viewBox="0 0 900 185">
   <rect width="900" height="185" rx="9" fill="#1a1b27"/>
   <path d="M300 27v131M600 27v131" stroke="#e4e2e2" opacity=".65" stroke-width="1.5"/>
   <g font-family="Segoe UI, Ubuntu, Helvetica Neue, sans-serif" text-anchor="middle">${columns}

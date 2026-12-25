@@ -62,7 +62,7 @@ In one test, I add **200 ms of delay and 20% packet loss** between the base stat
 
 ## Contest ratings
 
-<img src="./assets/ratings.svg" width="100%" alt="Current LeetCode, Codeforces and CodeChef ratings">
+<img src="./assets/contest-ratings.svg" width="100%" alt="Current LeetCode, Codeforces and CodeChef ratings">
 
 <p align="center">
   <a href="https://leetcode.com/u/vishal-nk/"><img alt="LeetCode" src="https://img.shields.io/badge/LeetCode-ffbb54?style=for-the-badge&amp;logo=leetcode&amp;logoColor=101324"></a> &nbsp;
