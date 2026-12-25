@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="252" viewBox="0 0 900 252">
+  <rect width="900" height="252" rx="14" fill="#0d1117"/>
+  <path d="M300 24v64M600 24v64" stroke="#30363d"/>
+  <g font-family="DejaVu Sans, sans-serif" text-anchor="middle">
+    <g transform="translate(150 0)">
+      <text y="38" font-size="21" fill="#e6edf3">Contributions</text>
+      <text y="86" font-size="36" fill="#58a6ff" font-weight="bold">293</text>
+    </g>
+    <g transform="translate(450 0)">
+      <text y="38" font-size="21" fill="#e6edf3">Current streak</text>
+      <text y="86" font-size="36" fill="#58a6ff" font-weight="bold">9 days</text>
+    </g>
+    <g transform="translate(750 0)">
+      <text y="38" font-size="21" fill="#e6edf3">Longest streak</text>
+      <text y="86" font-size="36" fill="#58a6ff" font-weight="bold">9 days</text>
+    </g>
+    <rect x="39" y="199" width="11" height="9" rx="2" fill="#58a6ff"/><rect x="55" y="187" width="11" height="21" rx="2" fill="#58a6ff"/><rect x="71" y="203" width="11" height="5" rx="2" fill="#58a6ff"/><rect x="87" y="208" width="11" height="2" rx="2" fill="#30363d"/><rect x="103" y="208" width="11" height="2" rx="2" fill="#30363d"/><rect x="119" y="208" width="11" height="2" rx="2" fill="#30363d"/><rect x="135" y="195" width="11" height="13" rx="2" fill="#58a6ff"/><rect x="151" y="207" width="11" height="1" rx="2" fill="#58a6ff"/><rect x="167" y="200" width="11" height="8" rx="2" fill="#58a6ff"/><rect x="183" y="204" width="11" height="4" rx="2" fill="#58a6ff"/><rect x="199" y="204" width="11" height="4" rx="2" fill="#58a6ff"/><rect x="215" y="206" width="11" height="2" rx="2" fill="#58a6ff"/><rect x="231" y="207" width="11" height="1" rx="2" fill="#58a6ff"/><rect x="247" y="208" width="11" height="2" rx="2" fill="#30363d"/><rect x="263" y="208" width="11" height="2" rx="2" fill="#30363d"/><rect x="279" y="202" width="11" height="6" rx="2" fill="#58a6ff"/><rect x="295" y="199" width="11" height="9" rx="2" fill="#58a6ff"/><rect x="311" y="206" width="11" height="2" rx="2" fill="#58a6ff"/><rect x="327" y="200" width="11" height="8" rx="2" fill="#58a6ff"/><rect x="343" y="203" width="11" height="5" rx="2" fill="#58a6ff"/><rect x="359" y="206" width="11" height="2" rx="2" fill="#58a6ff"/><rect x="375" y="196" width="11" height="12" rx="2" fill="#58a6ff"/><rect x="391" y="194" width="11" height="14" rx="2" fill="#58a6ff"/><rect x="407" y="190" width="11" height="18" rx="2" fill="#58a6ff"/><rect x="423" y="202" width="11" height="6" rx="2" fill="#58a6ff"/><rect x="439" y="208" width="11" height="2" rx="2" fill="#30363d"/><rect x="455" y="208" width="11" height="2" rx="2" fill="#30363d"/><rect x="471" y="207" width="11" height="1" rx="2" fill="#58a6ff"/><rect x="487" y="199" width="11" height="9" rx="2" fill="#58a6ff"/><rect x="503" y="207" width="11" height="1" rx="2" fill="#58a6ff"/><rect x="519" y="187" width="11" height="21" rx="2" fill="#58a6ff"/><rect x="535" y="194" width="11" height="14" rx="2" fill="#58a6ff"/><rect x="551" y="208" width="11" height="2" rx="2" fill="#30363d"/><rect x="567" y="208" width="11" height="2" rx="2" fill="#30363d"/><rect x="583" y="208" width="11" height="2" rx="2" fill="#30363d"/><rect x="599" y="208" width="11" height="2" rx="2" fill="#30363d"/><rect x="615" y="208" width="11" height="2" rx="2" fill="#30363d"/><rect x="631" y="208" width="11" height="2" rx="2" fill="#30363d"/><rect x="647" y="202" width="11" height="6" rx="2" fill="#58a6ff"/><rect x="663" y="203" width="11" height="5" rx="2" fill="#58a6ff"/><rect x="679" y="203" width="11" height="5" rx="2" fill="#58a6ff"/><rect x="695" y="207" width="11" height="1" rx="2" fill="#58a6ff"/><rect x="711" y="204" width="11" height="4" rx="2" fill="#58a6ff"/><rect x="727" y="208" width="11" height="2" rx="2" fill="#30363d"/><rect x="743" y="204" width="11" height="4" rx="2" fill="#58a6ff"/><rect x="759" y="206" width="11" height="2" rx="2" fill="#58a6ff"/><rect x="775" y="207" width="11" height="1" rx="2" fill="#58a6ff"/><rect x="791" y="201" width="11" height="7" rx="2" fill="#58a6ff"/><rect x="807" y="201" width="11" height="7" rx="2" fill="#58a6ff"/><rect x="823" y="195" width="11" height="13" rx="2" fill="#58a6ff"/><rect x="839" y="196" width="11" height="12" rx="2" fill="#58a6ff"/><rect x="855" y="128" width="11" height="80" rx="2" fill="#58a6ff"/>
+    <g font-size="16" fill="#c9d1d9">
+      <text x="39" y="235" text-anchor="start">2025-12-27</text>
+      <text x="450" y="235">Weekly contributions · Peak 68</text>
+      <text x="866" y="235" text-anchor="end">2026-12-25</text>
+    </g>
+  </g>
+</svg>
