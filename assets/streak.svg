@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="112" viewBox="0 0 900 112">
+  <rect width="900" height="112" rx="14" fill="#1a1b27"/>
+  <path d="M300 24v64M600 24v64" stroke="#384160"/>
+  <g font-family="DejaVu Sans, sans-serif" text-anchor="middle">
+    <g transform="translate(150 0)">
+      <text y="38" font-size="21" fill="#c0caf5">Contributions</text>
+      <text y="86" font-size="36" fill="#7dcfff" font-weight="bold">290</text>
+    </g>
+    <g transform="translate(450 0)">
+      <text y="38" font-size="21" fill="#c0caf5">Current streak</text>
+      <text y="86" font-size="36" fill="#a8baff" font-weight="bold">9 days</text>
+    </g>
+    <g transform="translate(750 0)">
+      <text y="38" font-size="21" fill="#c0caf5">Longest streak</text>
+      <text y="86" font-size="36" fill="#bb9af7" font-weight="bold">9 days</text>
+    </g>
+  </g>
+</svg>
