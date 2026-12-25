@@ -31,17 +31,11 @@ When a 5G connection fails, the MCP server brings together packet traces, logs a
 
 ## Tech stack
 
-**Languages**
+![C++, C, Java, Python, TypeScript, JavaScript](https://skillicons.dev/icons?i=cpp,c,java,py,ts,js&theme=dark)
 
-![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white) &nbsp; ![C](https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=black) &nbsp; ![Java](https://img.shields.io/badge/Java-B54712?style=for-the-badge&logo=openjdk&logoColor=white) &nbsp; ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) &nbsp; ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) &nbsp; ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![React, Next.js, Node.js, Spring, FastAPI, PyTorch](https://skillicons.dev/icons?i=react,nextjs,nodejs,spring,fastapi,pytorch&theme=dark)
 
-**Frameworks & libraries**
-
-![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black) &nbsp; ![Next.js](https://img.shields.io/badge/Next.js-343B50?style=for-the-badge&logo=nextdotjs&logoColor=white) &nbsp; ![Node.js](https://img.shields.io/badge/Node.js-367939?style=for-the-badge&logo=nodedotjs&logoColor=white) &nbsp; ![Spring](https://img.shields.io/badge/Spring-467B22?style=for-the-badge&logo=spring&logoColor=white) &nbsp; ![FastAPI](https://img.shields.io/badge/FastAPI-00796B?style=for-the-badge&logo=fastapi&logoColor=white) &nbsp; ![PyTorch](https://img.shields.io/badge/PyTorch-B83920?style=for-the-badge&logo=pytorch&logoColor=white)
-
-**Databases & tools**
-
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169A1?style=for-the-badge&logo=postgresql&logoColor=white) &nbsp; ![MySQL](https://img.shields.io/badge/MySQL-00618A?style=for-the-badge&logo=mysql&logoColor=white) &nbsp; ![MongoDB](https://img.shields.io/badge/MongoDB-137C45?style=for-the-badge&logo=mongodb&logoColor=white) &nbsp; ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black) &nbsp; ![Docker](https://img.shields.io/badge/Docker-086BC1?style=for-the-badge&logo=docker&logoColor=white) &nbsp; ![Git](https://img.shields.io/badge/Git-C63D26?style=for-the-badge&logo=git&logoColor=white)
+![PostgreSQL, MySQL, MongoDB, Linux, Docker, Git](https://skillicons.dev/icons?i=postgres,mysql,mongodb,linux,docker,git&theme=dark)
 
 ## Contest ratings
 
@@ -53,15 +47,15 @@ When a 5G connection fails, the MCP server brings together packet traces, logs a
   <a href="https://www.codechef.com/users/vishal_naik">CodeChef</a>
 </p>
 
-## 📊 GitHub Statistics
+## GitHub activity
+
+Public contributions and streaks over the last 365 days.
+
+<img src="./assets/streak.svg" width="100%" alt="GitHub contributions, current streak, longest streak and weekly activity">
 
 <p align="center">
-  <img width="55%" src="./assets/github-stats.svg" alt="Vishal's GitHub statistics">
-  <img width="42%" src="./assets/languages.svg" alt="Most used languages">
-</p>
-
-<p align="center">
-  <img width="495" src="./assets/streak.svg" alt="Total contributions, current streak and longest streak">
+  <img src="./profile-summary-card-output/tokyonight/3-stats.svg" width="49%" alt="GitHub statistics">
+  <img src="./profile-summary-card-output/tokyonight/2-most-commit-language.svg" width="49%" alt="Most used languages by commit">
 </p>
 
 <picture>
