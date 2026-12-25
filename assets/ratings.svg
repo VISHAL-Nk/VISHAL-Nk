@@ -1,19 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="112" viewBox="0 0 900 112">
-  <rect width="900" height="112" rx="14" fill="#0d1117"/>
-  <path d="M300 24v64M600 24v64" stroke="#30363d"/>
+  <rect width="900" height="112" rx="14" fill="#1a1b27"/>
+  <path d="M300 24v64M600 24v64" stroke="#414868"/>
   <g font-family="DejaVu Sans, sans-serif" text-anchor="middle">
     <g transform="translate(150 0)">
-      <text y="38" font-size="21" fill="#e6edf3">LeetCode</text>
-      <text y="86" font-size="36" fill="#58a6ff" font-weight="bold">1831</text>
+      <text y="38" font-size="21" fill="#a9b1d6">LeetCode</text>
+      <text y="86" font-size="36" fill="#70a5fd" font-weight="bold">1831</text>
     </g>
     <g transform="translate(450 0)">
-      <text y="38" font-size="21" fill="#e6edf3">Codeforces</text>
-      <text y="86" font-size="36" fill="#58a6ff" font-weight="bold">1056</text>
+      <text y="38" font-size="21" fill="#a9b1d6">Codeforces</text>
+      <text y="86" font-size="36" fill="#70a5fd" font-weight="bold">1056</text>
     </g>
     <g transform="translate(750 0)">
-      <text y="38" font-size="21" fill="#e6edf3">CodeChef</text>
-      <text y="86" font-size="36" fill="#58a6ff" font-weight="bold">1262</text>
+      <text y="38" font-size="21" fill="#a9b1d6">CodeChef</text>
+      <text y="86" font-size="36" fill="#70a5fd" font-weight="bold">1262</text>
     </g>
-    
   </g>
 </svg>
