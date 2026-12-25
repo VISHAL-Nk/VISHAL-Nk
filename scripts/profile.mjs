@@ -1,18 +1,28 @@
 import { writeFileSync } from 'node:fs'
 
 const platforms = ['LeetCode', 'Codeforces', 'CodeChef']
-function card(file, labels, values) {
-  const height = 112
-  const accent = '#70a5fd'
-  const columns = labels.map((label, i) => `
+function card(values, rows) {
+  const columns = platforms.map((label, i) => {
+    const count = rows.find(row => row.platform === label)?.note?.match(/\b(\d+) contests?\b/i)?.[1]
+    const caption = count ? count + (count === '1' ? ' contest' : ' contests') : ''
+    const color = i === 1 ? '#bf91f3' : '#70a5fd'
+    return `
     <g transform="translate(${150 + 300*i} 0)">
-      <text y="38" font-size="21" fill="#a9b1d6">${label}</text>
-      <text y="86" font-size="36" fill="${accent}" font-weight="bold">${values[i]}</text>
-    </g>`).join('')
-  writeFileSync('assets/'+file+'.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${height}" viewBox="0 0 900 ${height}">
-  <rect width="900" height="${height}" rx="14" fill="#1a1b27"/>
-  <path d="M300 24v64M600 24v64" stroke="#414868"/>
-  <g font-family="DejaVu Sans, sans-serif" text-anchor="middle">${columns}
+      <text y="103" font-size="40" font-weight="700" fill="${color}">${values[i]}</text>
+      <text y="184" font-size="25" font-weight="600" fill="${color}">${label}</text>
+      <text y="222" font-size="21" fill="#38bdae">${caption}</text>
+    </g>`
+  }).join('')
+  writeFileSync('assets/ratings.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="255" viewBox="0 0 900 255">
+  <rect width="900" height="255" rx="9" fill="#1a1b27"/>
+  <path d="M300 33v189M600 33v189" stroke="#e4e2e2" opacity=".65" stroke-width="1.5"/>
+  <g fill="none" stroke="#70a5fd" stroke-linecap="round">
+    <path d="M425 33a60 60 0 1 0 50 0" stroke-width="6"/>
+    <g transform="translate(435 13)" stroke-width="3" stroke-linejoin="round">
+      <path d="M6 2h18v7a9 9 0 0 1-18 0zM6 5H1q0 9 7 9M24 5h5q0 9-7 9M15 18v8M8 27h14"/>
+    </g>
+  </g>
+  <g font-family="Segoe UI, Ubuntu, Helvetica Neue, sans-serif" text-anchor="middle">${columns}
   </g>
 </svg>\n`)
 }
@@ -29,7 +39,7 @@ async function ratings() {
   if (!values.every(v => /^[1-9]\d{0,4}$/.test(v)) ||
       !platforms.every(name => feed.liveFrom?.includes(name.toLowerCase())) ||
       !(Date.parse(feed.asOf) > Date.now()-72*3600000)) throw Error('Incomplete or stale ratings')
-  card('ratings', platforms, values.map(Number))
+  card(values.map(Number), feed.ratings)
 }
 
 // Keep the last successful SVG if a renderer is unavailable or returns an error card.

@@ -25,13 +25,25 @@ If the forecasting service goes offline, the Next.js API estimates demand from r
 
 ### ⚡ [Titan](https://github.com/VISHAL-Nk/Titan) — C++ HTTP server
 
-Built from scratch on Linux using `epoll` for concurrent connections and `sendfile` for static files. A 10-second localhost benchmark with 200 connections reached **77,770 requests/sec**.
+I built Titan from scratch in C++17 to see how a Linux server handles hundreds of simultaneous connections, from the first byte of a request to the last byte of a file.
+
+- **Connection handling** — `epoll` tells Titan which sockets are ready. A fixed pool of workers handles requests without creating a thread for every connection.
+- **HTTP parsing** — A state machine reads requests byte by byte. It uses `std::string_view` to reference fields in the original buffer without copying them.
+- **Static files** — Titan keeps frequently requested small files in an LRU cache. For large files, `sendfile` transfers data directly from the file to the socket.
+
+In a 10-second localhost benchmark with 200 connections, Titan served **77,770 requests per second** with **0.94 ms average latency**.
 
 ![C++17](https://img.shields.io/badge/C%2B%2B17-00599C?style=flat&logo=cplusplus&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-333333?style=flat&logo=linux&logoColor=white) ![CMake](https://img.shields.io/badge/CMake-064F8C?style=flat&logo=cmake&logoColor=white)
 
 ### 📡 [5G Interface Monitoring](https://github.com/VISHAL-Nk/MCP-Based-Intelligent-Interface-Monitoring-and-Failure-Detection-in-5G-Wireless-Networks) — Failure detection
 
-When a 5G connection fails, the MCP server brings together packet traces, logs and Prometheus metrics to help pinpoint where the connection broke.
+A phone can register on a 5G network and still have no data service. I built this monitoring system to trace the connection and find where the traffic stops.
+
+- **Network setup** — Open5GS runs the 5G core on Kubernetes. UERANSIM simulates phones and a base station so I can reproduce connection failures.
+- **Failure testing** — I can introduce delay and packet loss on the data path, then compare the symptoms with a failure during device registration.
+- **Diagnosis** — The MCP server combines Prometheus metrics, Fluent Bit logs and packet captures from TShark. The dashboard shows which interface is affected and suggests a recovery step.
+
+In one test, I add **200 ms of delay and 20% packet loss** between the base station and the core, then check whether traffic returns to normal after clearing the fault.
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white) ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat&logo=kubernetes&logoColor=white) ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat&logo=prometheus&logoColor=white) ![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?style=flat&logo=wireshark&logoColor=white)
 
