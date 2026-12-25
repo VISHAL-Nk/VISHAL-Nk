@@ -37,31 +37,30 @@ When a 5G connection fails, the MCP server brings together packet traces, logs a
 
 ![PostgreSQL, MySQL, MongoDB, Linux, Docker, Git](https://skillicons.dev/icons?i=postgres,mysql,mongodb,linux,docker,git&theme=dark)
 
-### Competitive programming
+## Contest ratings
 
-<!-- ratings -->
-[![LeetCode 1831](https://img.shields.io/badge/LeetCode-1831-30363d?style=flat&logo=leetcode&logoColor=FFA116&labelColor=20252b)](https://leetcode.com/u/vishal-nk/) [![Codeforces 1056](https://img.shields.io/badge/Codeforces-1056-30363d?style=flat&logo=codeforces&logoColor=3895DB&labelColor=20252b)](https://codeforces.com/profile/vishal-nk) [![CodeChef 1262](https://img.shields.io/badge/CodeChef-1262-30363d?style=flat&logo=codechef&logoColor=C59570&labelColor=20252b)](https://www.codechef.com/users/vishal_naik)
-<!-- /ratings -->
+<img src="./assets/ratings.svg" width="100%" alt="Current LeetCode, Codeforces and CodeChef ratings">
 
-## GitHub
+<p align="center">
+  <a href="https://leetcode.com/u/vishal-nk/">LeetCode</a> ·
+  <a href="https://codeforces.com/profile/vishal-nk">Codeforces</a> ·
+  <a href="https://www.codechef.com/users/vishal_naik">CodeChef</a>
+</p>
 
-<!-- activity -->
-🔥 Current streak **9 days** · Longest streak **9 days** · **292 contributions** in the past year
-<!-- /activity -->
+## GitHub activity
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VISHAL-Nk/VISHAL-Nk/output/github-snake-dark.svg">
-  <img width="100%" alt="Animated GitHub contribution calendar" src="https://raw.githubusercontent.com/VISHAL-Nk/VISHAL-Nk/output/github-snake.svg">
-</picture>
+Public contributions and streaks over the last 365 days.
 
-<details>
-<summary>Stats and languages</summary>
+<img src="./assets/streak.svg" width="100%" alt="GitHub contributions, current streak, longest streak and weekly activity">
 
 <p align="center">
   <img src="./profile-summary-card-output/tokyonight/3-stats.svg" width="49%" alt="GitHub statistics">
   <img src="./profile-summary-card-output/tokyonight/2-most-commit-language.svg" width="49%" alt="Most used languages by commit">
 </p>
 
-</details>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/VISHAL-Nk/VISHAL-Nk/output/github-snake-dark.svg">
+  <img width="100%" alt="Animated GitHub contribution calendar" src="https://raw.githubusercontent.com/VISHAL-Nk/VISHAL-Nk/output/github-snake.svg">
+</picture>
 
 <img src="./assets/footer.svg" width="100%" alt="">
