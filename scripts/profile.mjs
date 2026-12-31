@@ -1,10 +1,10 @@
 import { writeFileSync } from 'node:fs'
 
 const platforms = ['LeetCode', 'Codeforces', 'CodeChef']
-function card(values, rows) {
+function card(values, solved) {
   const columns = platforms.map((label, i) => {
-    const count = rows.find(row => row.platform === label)?.note?.match(/\b(\d+) contests?\b/i)?.[1]
-    const caption = count ? count + (count === '1' ? ' contest' : ' contests') : ''
+    const count = solved[label]
+    const caption = count + (count === 1 ? ' problem solved' : ' problems solved')
     const color = '#70a5fd'
     return `
     <g transform="translate(${150 + 300*i} 0)">
@@ -33,7 +33,24 @@ async function ratings() {
   if (!values.every(v => /^[1-9]\d{0,4}$/.test(v)) ||
       !platforms.every(name => feed.liveFrom?.includes(name.toLowerCase())) ||
       !(Date.parse(feed.asOf) > Date.now()-72*3600000)) throw Error('Incomplete or stale ratings')
-  card(values.map(Number), feed.ratings)
+  // The portfolio's DSA total also includes GeeksforGeeks and InterviewBit.
+  const leetcode = await json('https://leetcode.com/graphql', {
+    method: 'POST',
+    headers: {'content-type': 'application/json', referer: 'https://leetcode.com/u/vishal-nk/'},
+    body: JSON.stringify({
+      query: '{ matchedUser(username: "vishal-nk") { submitStats { acSubmissionNum { difficulty count } } } }'
+    })
+  })
+  const accepted = leetcode.data?.matchedUser?.submitStats?.acSubmissionNum
+  const competitive = feed.groups.find(group => group.label === 'Competitive')?.parts
+  const solved = {
+    LeetCode: accepted?.find(row => row.difficulty === 'All')?.count,
+    Codeforces: competitive?.find(row => row.name === 'Codeforces')?.value,
+    CodeChef: competitive?.find(row => row.name === 'CodeChef')?.value
+  }
+  if (!platforms.every(name => Number.isSafeInteger(solved[name]) && solved[name] >= 0))
+    throw Error('Incomplete solved counts')
+  card(values.map(Number), solved)
 }
 
 // Keep the last successful SVG if a renderer is unavailable or returns an error card.
