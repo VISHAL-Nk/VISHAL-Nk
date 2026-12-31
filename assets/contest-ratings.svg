@@ -5,17 +5,17 @@
     <g transform="translate(150 0)">
       <text y="65" font-size="40" font-weight="700" fill="#70a5fd">1831</text>
       <text y="111" font-size="25" font-weight="600" fill="#70a5fd">LeetCode</text>
-      <text y="149" font-size="21" fill="#38bdae">5 contests</text>
+      <text y="149" font-size="21" fill="#38bdae">277 problems solved</text>
     </g>
     <g transform="translate(450 0)">
       <text y="65" font-size="40" font-weight="700" fill="#70a5fd">1056</text>
       <text y="111" font-size="25" font-weight="600" fill="#70a5fd">Codeforces</text>
-      <text y="149" font-size="21" fill="#38bdae">6 contests</text>
+      <text y="149" font-size="21" fill="#38bdae">27 problems solved</text>
     </g>
     <g transform="translate(750 0)">
       <text y="65" font-size="40" font-weight="700" fill="#70a5fd">1262</text>
       <text y="111" font-size="25" font-weight="600" fill="#70a5fd">CodeChef</text>
-      <text y="149" font-size="21" fill="#38bdae">5 contests</text>
+      <text y="149" font-size="21" fill="#38bdae">154 problems solved</text>
     </g>
   </g>
 </svg>
