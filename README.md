@@ -6,6 +6,10 @@
   <a href="mailto:vishalnaik9239@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-bb9af7?style=for-the-badge&amp;logo=gmail&amp;logoColor=101324"></a>
 </p>
 
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=VISHAL-Nk&amp;label=Profile%20Views&amp;color=blueviolet&amp;style=for-the-badge" alt="Profile Views" />
+</p>
+
 I'm a final-year CS student at **KLE Technological University, Hubballi**. I build web apps in TypeScript and write C++ when I want to get closer to the OS.
 
 ## Projects
